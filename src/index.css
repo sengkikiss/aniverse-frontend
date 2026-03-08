@@ -1,0 +1,147 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: linear-gradient(160deg, #050508 0%, #0a0a14 50%, #06060f 100%);
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a14; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+
+input, textarea, select { font-family: inherit; }
+input::placeholder, textarea::placeholder { color: #3a3a4a; }
+select option { background: #111122; }
+textarea { resize: vertical; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); width: 0; }
+  to   { opacity: 1; transform: translateX(0);    width: 320px; }
+}
+
+
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-slideUp { animation: slideUp 0.3s ease; }
+.animate-fadeIn  { animation: fadeIn 0.2s ease; }
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(225,29,72,0.2);
+  border-top-color: #e11d48;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ─── RESPONSIVE ─── */
+
+/* App wrapper padding */
+.app-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 20px 40px;
+}
+
+/* Watch page: side-by-side on desktop, stacked on mobile */
+.watch-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+  height: calc(100vh - 120px);
+}
+.watch-left  { overflow-y: auto; height: 100%; padding-right: 8px; }
+.watch-right { overflow-y: auto; height: 100%; padding-right: 4px; }
+
+@media (max-width: 900px) {
+  .watch-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .watch-left  { overflow-y: visible; height: auto; padding-right: 0; }
+  .watch-right { overflow-y: visible; height: auto; padding-right: 0; margin-top: 24px; }
+}
+
+/* Admin card grid */
+.admin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .admin-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Episode cards grid */
+.ep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .ep-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+/* Navbar */
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .navbar-inner { gap: 10px; }
+  .nav-links span { display: none; }
+}
+
+/* Movie form */
+.movie-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  padding: 20px 24px;
+}
+@media (max-width: 560px) {
+  .movie-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hide scrollbar but keep scroll */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Mobile padding fix */
+@media (max-width: 640px) {
+  .app-content { padding: 70px 12px 30px; }
+}
